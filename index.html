@@ -179,6 +179,7 @@ function show(it, scroll){
   cur = it;
   $('load').hidden = false;
   mv.src = modelUrl(it.id);
+  mv.setAttribute('ios-src', `models/${it.id}.usdz`);
   mv.alt = `Modelo 3D de ${it.name}`;
   $('name').textContent = it.name;
   $('price').textContent = `$${it.price} MXN`;
