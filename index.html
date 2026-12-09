@@ -79,7 +79,7 @@ model-viewer{width:100%;height:100%;--poster-color:transparent;background:transp
       <model-viewer id="mv" alt="Modelo 3D del producto" camera-controls touch-action="pan-y"
         auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg" shadow-intensity="1.1" shadow-softness="0.8"
         exposure="1.05" environment-image="neutral" camera-orbit="25deg 68deg auto" field-of-view="28deg"
-        ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor" interaction-prompt="none">
+        ar ar-modes="scene-viewer quick-look webxr" ar-scale="fixed" ar-placement="floor" interaction-prompt="none">
         <button slot="ar-button" style="display:none"></button>
       </model-viewer>
       <span class="hint">Gira con el dedo</span>
@@ -94,6 +94,7 @@ model-viewer{width:100%;height:100%;--poster-color:transparent;background:transp
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>
         Ver en mi mesa
       </button>
+      <p class="noar" id="arTip" hidden>Apunta a la mesa con buena luz y mueve el teléfono despacio de lado a lado unos segundos hasta que aparezca. Las mesas lisas y brillantes cuestan más: ayuda poner una servilleta o un mantel.</p>
       <p class="noar" id="noAr" hidden>Para ponerlo sobre la mesa en realidad aumentada, abre este menú desde tu celular (escaneando el QR o acercándolo a la tarjeta NFC).</p>
     </div>
   </div>
@@ -193,7 +194,10 @@ $('list').addEventListener('click', e => { const b = e.target.closest('.row'); i
 mv.addEventListener('load', () => {
   $('load').hidden = true;
   const ok = !!mv.canActivateAR;
-  $('arBtn').hidden = !ok; $('noAr').hidden = ok;
+  $('arBtn').hidden = !ok; $('noAr').hidden = ok; $('arTip').hidden = !ok;
+});
+mv.addEventListener('ar-status', e => {
+  if (e.detail.status === 'failed') { $('arTip').hidden = false; $('arTip').textContent = 'No se pudo abrir la cámara AR en este navegador. Abre el link en Chrome (Android) o Safari (iPhone), no dentro de WhatsApp, Instagram o Claude.'; }
 });
 mv.addEventListener('error', () => { $('load').textContent = 'No se pudo cargar el modelo 3D'; });
 $('arBtn').addEventListener('click', () => { try { mv.activateAR(); } catch (e) { $('noAr').hidden = false; } });
